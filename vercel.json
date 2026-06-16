@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/*.js": {
-      "includeFiles": "schemas/**",
+      "includeFiles": "{schemas/**,node_modules/xmllint-wasm/*.wasm}",
       "maxDuration": 30
     }
   }
