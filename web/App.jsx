@@ -37,8 +37,12 @@ export default function App() {
     fetch('/api/schemas')
       .then((r) => r.json())
       .then((d) => {
-        setSchemas(d.schemas || []);
-        if (d.schemas?.length) setSchema(d.schemas[0].file);
+        const list = d.schemas || [];
+        setSchemas(list);
+        if (list.length) {
+          const def = list.find((s) => /vast[_-]?3/i.test(s.file)) ?? list[0];
+          setSchema(def.file);
+        }
       })
       .catch(() => setSchemas([]));
   }, []);
